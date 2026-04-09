@@ -1,17 +1,17 @@
 site_name: Climate-Driven Malaria Modeling with VECTRI
-site_description: One-week intensive training workshop on climate-driven malaria modeling using VECTRI (Dec 8–12, 2025) for East African practitioners
+site_description: One-week intensive training workshop on climate-driven malaria modeling using VECTRI (April 20–24, 2026) for East African practitioners
 site_author: Yonas Mersha
-site_url: https://vectri-emi-smhi.netlify.app
+site_url: https://vectri-seasonal.netlify.app
 
 
 
 # Repository
 repo_name: vectri-mkdocs
-repo_url:  https://github.com/YonSci/vectri-mkdocs
+repo_url:  https://github.com/YonSci/vectri-seasonal
 edit_uri: edit/main/docs/
 
 # Copyright
-copyright: Copyright &copy; 2025 VECTRI Workshop ILRI-EMI-SMHI. All rights reserved.
+copyright: Copyright &copy; 2026 VECTRI Workshop ILRI-SMHI. All rights reserved.
 
 theme:
   name: material

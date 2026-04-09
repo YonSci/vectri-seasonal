@@ -1,8 +1,8 @@
 <div class="hero-banner" markdown>
 
-# Climate-Driven Malaria Modeling with VECTRI (Part II) 
+# Advanced Malaria Modelling with VECTRI
 
-## Advanced Modeling, Operationalization, Automation, and Deployment for Seasonal and Beyond Time Scales
+## Seasonal malaria outlooks, automation, and deployment
 
 **One-Week Training Workshop**
 
@@ -273,16 +273,13 @@ carousel.addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
 carousel.addEventListener('mouseleave', resetAutoSlide);
 </script>
 
-<p style="text-align: center; margin-top: 1.5rem;">
-  <a href="day5/07-vectri-analyzing-outputs-visualizations/" style="color: #1565c0; text-decoration: none; font-weight: 500; font-size: 1.1rem;">
-  </a>
-</p>
-
 ## Overview
 
-This training is designed to help participants understand how climate-driven malaria modeling using VECTRI can be used to enhance malaria early warning systems and support evidence-based public health interventions in Ethiopia. In particular, this training is prepared in collaboration between the **Swedish Meteorological and Hydrological Institute (SMHI)** and **International Livestock Research Institute (ILRI)** to support participants from the **Ethiopian Meteorological Institute (EMI)**. 
+This training is designed to support participants from the **Ethiopian Meteorological Institute (EMI)** in strengthening technical capacity to build and operate a fully automated, end-to-end **seasonal malaria outlook** system using observational climate data pipelines, **C3S** multi-model seasonal forecasts, bias correction, probability estimation, **VECTRI** malaria modeling, and operational bulletin and dashboard production—to enhance malaria early warning systems and support evidence-based public health interventions in Ethiopia.
 
-It will cover both foundational concepts and hands-on practical applications using real-world data from the Amhara region. This training is financed by the **Swedish International Development Cooperation Agency (Sida)** as part of the **Water and Climate Change Services for Africa, Ethiopia (WACCA-E), phase 2** project.
+In particular, this training is prepared in collaboration between the **Swedish Meteorological and Hydrological Institute (SMHI)**, **International Livestock Research Institute (ILRI)**, and **Lersha** to support EMI staff. This training is financed by the **Swedish International Development Cooperation Agency (Sida)** as part of the **Water and Climate Change Services for Africa, Ethiopia (WACCA-E), phase 2** project.
+
+Hands-on work uses an **Ethiopia target grid** and exercises aligned to the **Belg** (MAM) and **Kiremt** (JJAS) seasons.
 
 ---
 
@@ -292,85 +289,153 @@ It will cover both foundational concepts and hands-on practical applications usi
 |---|---|
 | **Dates** | Monday–Friday, April 20–24, 2026 |
 | **Time** | 09:00–17:00 daily (UTC+03:00, Addis Ababa) |
-| **Duration** | 5 Days |
-| **Format** | In-person (mix of lectures, practical exercises, and discussions) |
-| **Participants** | Up to 15 participants |
+| **Duration** | 5 days |
+| **Format** | In-person (lectures, practical exercises, and discussions) |
+| **Participants** | 10–15 participants |
 | **Venue** | Elilly Hotel, Addis Ababa, Ethiopia |
 
 ---
 
 ## Target Audience
 
-- **EMI health, hydrology and meteorology team**
+Technical staff from **EMI**, regional meteorological offices, and partner institutions (**10–15 participants**).
 
 ---
 
-## Learning Outcomes
+## Expected Workshop Outputs
 
-By the end of this training, participants will be able to:
+By the end of the week, participants and teams will have produced:
 
-1. Source, quality check, and preprocess ERA5/CHIRPS climate data into daily, VECTRI-ready NetCDF format (rainfall, 2-m temperature)
-2. Compile and run VECTRI; interpret outputs (EIR - Entomological Inoculation Rate, HBR - Human Biting Rate, cases) and evaluate lags (EIR→cases)
-3. Understand the biological basis of malaria transmission and how climate variables drive vector and parasite dynamics
-4. Create environmental input files (population, soil type) for VECTRI modeling
-5. Conduct spatial and temporal analysis of model outputs to identify malaria transmission hotspots and seasonal patterns
+1. A cleaned observational **Ethiopia climate pipeline** using **CHIRPS** rainfall and observational temperature data.
+2. A **CHIRPS-aligned Ethiopia target grid**, land mask, and historical split definition.
+3. A **February-initialized MAM / Belg** seasonal workflow and an **April-initialized JJAS / Kiremt** seasonal workflow.
+4. Hindcast verification, bias-correction diagnostics, and probability products.
+5. **VECTRI-ready** climate inputs and prototype **forecast-driven malaria outlook** products for **2026**.
+6. An **automated processing script**, bulletin-ready outputs, and a **draft dashboard** concept.
 
 ---
 
-## Daily Structure (Quick Glance)
+## Daily overview
 
-| Day | Theme | Lessons | Focus |
-|-----|-------|---------|-------|
-| **Day 1** | Foundations | 6 lessons | Theory, VECTRI introduction, model components |
-| **Day 2** | Setup and Python Basics | 5 lessons | Environment setup, Linux, Python fundamentals, NumPy |
-| **Day 3** | Advanced Python and Climate Data | 6 lessons | Data processing libraries, climate data access |
-| **Day 4** | VECTRI Setup and Running | 5 lessons | VECTRI configuration, execution, output analysis |
-| **Day 5** | Advanced Analysis | 2 lessons | Advanced visualizations, parameter sensitivity |
+| Day | Theme | Main focus |
+|-----|-------|------------|
+| **Day 1** | Foundations and observational baseline | Climate–malaria context, observational pipeline, Ethiopia target grid and mask, baseline VECTRI inputs. |
+| **Day 2** | Exercise 1: February init → MAM / Belg | C3S data access, preprocessing, regridding, Belg aggregation, hindcast verification. |
+| **Day 3** | Calibration and Exercise 2: April init → JJAS | Daily quantile mapping, probability estimation, April-initialized workflow, JJAS ensemble products. |
+| **Day 4** | VECTRI integration and forecast-driven outlooks | VECTRI forecast inputs, seasonal experiments, output interpretation, validation. |
+| **Day 5** | Operationalization, automation, deployment | Automated processing, bulletin products, dashboarding, versioning, operational roadmap. |
+
+---
+
+## Seasonal exercises (core)
+
+- **Exercise 1:** February initialization → **MAM / Belg** climate outlook.  
+- **Exercise 2:** April initialization → **JJAS / Kiremt** climate outlook.
+
+---
+
+## Detailed agenda
+
+### Day 1 — Foundations, data architecture, and observational baseline
+
+**Theme:** Building the Ethiopia observational climate pipeline and VECTRI baseline.  
+
+**Objective:** Establish the climate–health context, define the Ethiopia target grid and mask, and build the baseline observational pipeline that will support calibration, validation, and VECTRI forcing.
+
+| Session | Objective | Practical | Expected output |
+|---------|-----------|-----------|-----------------|
+| Data architecture for seasonal malaria outlooks | Present the end-to-end system architecture from observations to products. | Draw the system workflow as a pipeline. | System architecture diagram. |
+| CHIRPS rainfall and observational temperature data access | Set up the observational datasets for Ethiopia. | Download sample rainfall and temperature files for Ethiopia. | Organized raw observational data archive. |
+| Daily ingestion, preprocessing, QC, and diagnostic plots | Build a trusted observational dataset before any forecast calibration. | Generate QC plots: time-series checks, annual cycle plots, rainfall histograms, missing-data diagnostics, daily map previews. | QC report and diagnostic plot set. |
+| Ethiopia target grid, CHIRPS-aligned mask, and data split | Define the common grid used throughout the training and split the historical period. | Create target grid, mask, and split configuration files. | Ethiopia target grid, mask, and split-ready dataset definition. |
+| Preparing climate inputs for VECTRI using observations | Convert preprocessed observed rainfall and temperature into VECTRI-ready inputs. | Prepare one VECTRI-ready observational input example. | Baseline VECTRI forcing file from observations. |
+
+### Day 2 — Exercise 1: February initialization to MAM / Belg outlook
+
+**Theme:** Seasonal forecast setup and advanced modeling for Belg.  
+
+**Objective:** Introduce the C3S daily multi-model seasonal systems and build the first Ethiopia seasonal workflow using February initialization for MAM / Belg.
+
+| Session | Objective | Practical | Expected output |
+|---------|-----------|-----------|-----------------|
+| Introduction to C3S daily multi-model seasonal forecast products | Understand the seasonal systems and their structure before downloading. | Inspect product metadata and variable structure. | Model inventory sheet. |
+| Downloading February-init C3S seasonal forecast data | Build a reproducible forecast download workflow for Belg. | Download sample February-initialized rainfall and temperature data. | February-initialized seasonal archive for Ethiopia processing. |
+| Daily ingestion, unit conversion, and cumulative precipitation handling | Standardize seasonal forecast files for downstream use. | Convert raw model precipitation accumulations into daily totals. | Clean daily February-init forecast files. |
+| Regridding to the CHIRPS-aligned target grid and masking | Bring all seasonal systems onto the same Ethiopia target grid. | Regrid one model to the common Ethiopia target grid and apply the mask. | Regridded and masked February-init forecast dataset. |
+| Seasonal aggregation and Belg climate diagnostics | Generate Belg-relevant climate outlook variables from daily data. | Build MAM maps for rainfall and temperature. | Belg rainfall and temperature outlook maps. |
+| Hindcast verification for Belg | Evaluate the Belg seasonal models against observations. | Compute basic skill metrics and maps. | Hindcast verification summary for Belg. |
+
+### Day 3 — Calibration, probabilities, and Exercise 2: April initialization to JJAS
+
+**Theme:** Calibration, probabilities, and the Kiremt seasonal outlook.  
+
+**Objective:** Complete the calibration workflow for seasonal forecasts and build the second exercise using April initialization for JJAS / Kiremt.
+
+| Session | Objective | Practical | Expected output |
+|---------|-----------|-----------|-----------------|
+| Member-wise daily quantile mapping bias correction | Correct systematic model biases before product generation or VECTRI forcing. | Run daily quantile mapping on one model and compare before/after distributions. | Bias-corrected seasonal members. |
+| Bias-correction diagnostics | Verify that the correction improved the forecast climate distributions. | Produce a compact diagnostic panel for one location and a regional mean. | Bias-correction diagnostic figure set. |
+| Probability estimation, correction, and tercile boundary estimation | Move from deterministic climate fields to probabilistic seasonal outlooks. | Generate tercile boundaries, below/normal/above probabilities, and reliability diagnostics. | Probability products and diagnostic plots. |
+| Exercise 2 setup: April initialization for JJAS / Kiremt | Apply the same workflow to Ethiopia’s main rainy season. | Configure the April-init workflow. | April-init processing notebook and config. |
+| Downloading and preprocessing April-init data | Build the JJAS seasonal forecast archive for Ethiopia. | Process one April-init model end to end. | Regridded and aggregated April-init dataset. |
+| Multi-model ensemble development for JJAS | Build a robust ensemble product for operational use. | Combine multiple models into a draft JJAS climate outlook. | Multi-model JJAS seasonal outlook map set. |
+
+### Day 4 — VECTRI integration and forecast-driven malaria outlook development
+
+**Theme:** From calibrated seasonal climate forecasts to malaria outlook products.  
+
+**Objective:** Prepare forecast-driven climate inputs for VECTRI, run seasonal malaria outlook experiments, and interpret the resulting outputs.
+
+| Session | Objective | Practical | Expected output |
+|---------|-----------|-----------|-----------------|
+| Preparing seasonal forecast inputs for VECTRI | Turn calibrated rainfall and temperature fields into VECTRI-ready files. | Build a VECTRI forcing example from a corrected seasonal model output. | Forecast-based VECTRI input file. |
+| Running VECTRI with seasonal model outputs | Demonstrate the forecast-to-VECTRI workflow. | Execute a sample VECTRI run. | Forecast-driven VECTRI simulation result. |
+| VECTRI output interpretation | Learn how to interpret malaria-relevant model outputs for Ethiopia. | Examine VECTRI outputs and produce a short interpretation note. | Prototype VECTRI interpretation summary. |
+| Out-of-sample validation | Validate the workflow on years not used for calibration. | Run a validation example and summarize findings. | Out-of-sample validation note. |
+| Building 2026 operational forecast products | Produce a first operational-style malaria outlook package. | Build a draft 2026 seasonal malaria outlook package. | Prototype 2026 operational product set. |
+
+### Day 5 — Operationalization, automation, dashboards, and bulletin production
+
+**Theme:** Turning the research workflow into an EMI operational system.  
+
+**Objective:** Automate the pipeline, package outputs for bulletin use, and define deployment options for dashboards and operational production.
+
+| Session | Objective | Practical | Expected output |
+|---------|-----------|-----------|-----------------|
+| Automating the whole process | Build an end-to-end seasonal processing script. | Assemble the workflow into a scripted operational chain. | Automated seasonal processing script. |
+| Prototype climate-to-VECTRI operational workflow | Connect all modules into one repeatable operational system. | Run the prototype chain with one sample case. | Prototype climate-to-VECTRI workflow. |
+| Bulletin product generation | Turn technical outputs into EMI-ready communication products. | Draft a one-page seasonal malaria bulletin layout. | Bulletin-ready product template. |
+| Dashboard development and deployment options | Design a practical dissemination layer for outlook products. | Build a simple dashboard mock-up or prototype page. | Draft dashboard structure. |
+| Data management, versioning, and operational roadmap | Ensure that the system is reproducible and sustainable. | Create a minimal reproducibility and version-control checklist. | EMI operational roadmap and maintenance checklist. |
+| Group presentations and closing | Consolidate learning and agree on next steps. | Group presentations of the observational pipeline, Belg exercise, JJAS exercise, and deployment concept. | Agreed next-step action points. |
 
 ---
 
 ## Requirements
 
 !!! warning "Prerequisites"
-    - **Basic Python programming** skills (Pandas, NumPy, Matplotlib)
-    - **Basic Linux command-line** skills
-    - **Personal laptop** (Linux preferred; Windows users must have WSL2 installed)
+    - **Intermediate Python scripting** with **Python 3.10+** (pandas, xarray, matplotlib, cartopy, rioxarray, cdsapi, netCDF)
+    - **Basic NetCDF/GRIB handling** and familiarity with **climate data** concepts
+    - **Personal laptop** (Linux preferred; Windows users should use WSL2 where needed)
+    - **VECTRI** (latest version from ICTP) and required dependencies
+    - **Jupyter Notebook** and/or **VS Code**
 
-### Software & Tools
-- Python 3.8+ (Jupyter Notebooks)
-- VECTRI model (compiled from source)
+### Software and tools
+
+- Python 3.10+ (Jupyter and/or VS Code)
+- VECTRI model (ICTP; compiled with required dependencies)
 - Linux/Unix environment (native or WSL2)
-- NetCDF utilities 
+- NetCDF utilities and climate data APIs as used in exercises (e.g. CDS)
 
-### Key Datasets
+### Core datasets for seasonal exercises
 
-- **Climate:** 
-    - Rainfall 
-        - Historical: **[CHIRPS](scripts/download_chirps.py)**, **[ARC2](scripts/download_arc2.py)**, **[TAMSAT](scripts/download_tamsat.py)**
-        - Near-real-time: **[NCEP-GFS](scripts/download_gfs_precip_forecast.py)**, **[ECMWF HRES](scripts/download_ecmwf-hres_precip.py)**
-        - Sub-seasonal: **[ECMWF S2S](scripts/download_ecmwf-s2s-precip.py)**, **[ECMWF S2S Ensemble](scripts/download_ecmwf_s2s_precip_daily_ensemble.py)**
-        - Seasonal: **[ECMWF Seasonal (C3S)](scripts/download_c3s_seasonal_precip_ensmean_daily.py)** 
-        - Long-term projections: **[CHC-CMIP6](scripts/download_chc_cmip6_precip_daily.py)**, CMIP6, ISIMIP3b, Regional products (e.g. CORDEX)
+- **Observed rainfall:** **[CHIRPS](scripts/download_chirps.py)** daily rainfall.  
+- **Observed temperature:** **[ERA5-Land](scripts/download_era5-land-temp.py)** or **[CHIRTS](scripts/download_chirts.py)** daily temperature.  
+- **Seasonal forecasts:** **C3S** daily multi-model seasonal forecast products from ECMWF, UK Met Office, Météo-France, DWD, CMCC, NCEP, ECCC, JMA, and BOM (see also **[C3S seasonal scripts](scripts/download_c3s_seasonal_precip_ensmean_daily.py)** and related lesson materials).
 
-    - Temperature:
-        - Historical: **[CHIRTS](scripts/download_chirts.py)**, **[ERA5-Land](scripts/download_era5-land-temp.py)**, **[ERA5](scripts/download_era5-temp.py)**  
-        - Near-real-time: **[NCEP-GFS](scripts/download_gfs_temp_forecast.py)**, **[ECMWF HRES](scripts/download_ecmwf-hres_temp.py)**
-        - Sub-seasonal: **[ECMWF S2S](scripts/download_ecmwf-s2s-temp.py)**, **[ECMWF S2S Ensemble](scripts/download_ecmwf_s2s_temp_daily_ensemble.py)**
-        - Seasonal: **[ECMWF Seasonal (C3S)](scripts/download_c3s_seasonal_temp_ensmean_daily.py)**, NCEP CFSv2, NMME
-        - Long-term projections: **[CHC-CMIP6](scripts/download_chc_cmip6_temp_daily.py)**, CMIP6, ISIMIP3b, Regional products (e.g. CORDEX)
+### Additional reference datasets (site materials)
 
-- **Population data:** 
-    - **[AfriPop (WorldPop)](scripts/download_afripop_worldpop.py)** 
-    - **[WorldPop Projections](scripts/download_harmonized_world_soil_database.py)**
-
-
-- **Soil Type/Soil Fraction:**
-    - **[Harmonized World Soil Database (HWSD)](scripts/download_harmonized_world_soil_database.py)**
-  
-- **Geographic:** 
-    - Administrative boundaries (shapefiles) GADM/FAO GAUL
-
-- **Malaria:** EPHI Confirmed Case Data
+The lesson site also includes download helpers and documentation for many other products (ARC2, TAMSAT, GFS, HRES, S2S, CMIP6, WorldPop, HWSD, etc.)—use these as needed beyond the core seasonal outlook exercises.
 
 --- 
 
@@ -464,10 +529,10 @@ For more collaboration options, visit our [full collaboration guide](collaborati
 
 <div class="qr-code-section" style="text-align: center; margin: 1.5rem 0; padding: 1rem; background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%); border-radius: 8px; max-width: 400px; margin-left: auto; margin-right: auto;">
   <h4 style="margin-bottom: 0.75rem; color: #1a237e; font-size: 1rem;">📱 Scan to Access Workshop Materials</h4>
-  <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://vectri-emi-smhi.netlify.app/&bgcolor=ffffff&color=1a237e&margin=8" alt="QR Code - VECTRI Workshop" style="border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" />
+  <img src="https://api.qrserver.com/v1/create-qr-code/?color=000000&bgcolor=FFFFFF&data=https%3A%2F%2Fvectri-seasonal.netlify.app%2F&qzone=1&margin=0&size=400x400&ecc=L" alt="QR Code - VECTRI Workshop" style="border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" />
   <p style="margin-top: 0.75rem; font-size: 0.8rem; color: #555; margin-bottom: 0.25rem;">
-    <a href="https://vectri-emi-smhi.netlify.app/" target="_blank" style="color: #1565c0; text-decoration: none; font-weight: 500;">
-      vectri-emi-smhi.netlify.app
+    <a href="https://vectri-seasonal.netlify.app/" target="_blank" style="color: #1565c0; text-decoration: none; font-weight: 500;">
+      vectri-seasonal.netlify.app
     </a>
   </p>
   <p style="font-size: 0.75rem; color: #777; margin: 0;">
