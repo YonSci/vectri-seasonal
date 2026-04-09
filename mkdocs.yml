@@ -1,0 +1,255 @@
+site_name: Climate-Driven Malaria Modeling with VECTRI
+site_description: One-week intensive training workshop on climate-driven malaria modeling using VECTRI (Dec 8–12, 2025) for East African practitioners
+site_author: Yonas Mersha
+site_url: https://vectri-emi-smhi.netlify.app
+
+
+
+# Repository
+repo_name: vectri-mkdocs
+repo_url:  https://github.com/YonSci/vectri-mkdocs
+edit_uri: edit/main/docs/
+
+# Copyright
+copyright: Copyright &copy; 2025 VECTRI Workshop ILRI-EMI-SMHI. All rights reserved.
+
+theme:
+  name: material
+  language: en
+  custom_dir: docs/overrides
+  
+  # Favicon and logo (add these files to docs/assets/img/)
+  # favicon: assets/img/favicon.png
+  # logo: assets/img/logo.png
+  
+  features:
+    # Navigation
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.path
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    
+    # Table of contents
+    - toc.follow
+    - toc.integrate
+    
+    # Search
+    - search.suggest
+    - search.highlightgit-revision-date-localized
+    - search.share
+    
+    # Content
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.tooltips
+    
+  palette:
+    # Light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    
+    # Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  
+  font:
+    text: Roboto
+    code: Roboto Mono
+  
+  icon:
+    repo: fontawesome/brands/github
+    
+# Custom CSS
+extra_css:
+  - assets/css/custom.css
+
+# JavaScript for MathJax (LaTeX rendering) and navigation
+extra_javascript:
+  - javascripts/mathjax.js
+  - javascripts/collapse-nav.js
+  - https://polyfill.io/v3/polyfill.min.js?features=es6
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+# Plugins
+plugins:
+  - search:
+      lang: en
+      separator: '[\s\-,:!=\[\]()"/]+|(?!\b)(?=[A-Z][a-z])|\.(?!\d)|&[lg]t;'
+  - awesome-pages
+  - minify:
+      minify_html: true
+      minify_js: true
+      minify_css: true
+      htmlmin_opts:
+        remove_comments: true
+  - git-revision-date-localized:
+      enable_creation_date: false
+      enable_parallel_processing: false
+      type: timeago
+      fallback_to_build_date: true
+
+# Markdown extensions
+markdown_extensions:
+  # Python Markdown
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      permalink_title: Anchor link to this section
+      toc_depth: 3
+  
+  # PyMdown Extensions
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+# Extra
+extra:
+  generator: false  # Hide "Made with Material for MkDocs" footer
+  
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/YonSci/vectri-mkdocs
+      name: Workshop Repository
+    - icon: fontawesome/solid/envelope
+      link: mailto:yonas.mersha14@gmail.com
+      name: Email Support
+  
+  analytics:
+    # Add Google Analytics here if needed
+    # provider: google
+    # property: G-XXXXXXXXXX
+    feedback:
+      title: Was this page helpful?
+      ratings:
+        - icon: material/emoticon-happy-outline
+          name: This page was helpful
+          data: 1
+          note: >-
+            Thanks for your feedback!
+        - icon: material/emoticon-sad-outline
+          name: This page could be improved
+          data: 0
+          note: >-
+            Thanks for your feedback! Help us improve by opening an issue.
+
+# Navigation
+nav:
+  - Home: index.md
+  - Prerequisites: prerequisites.md
+  - Setup: setup.md
+  - Schedule: schedule.md
+  - Lessons:
+      - Day 1 - Foundations:
+          - Malaria-Climate Link: day1/01-theory_lecture.md
+          - Use Case: day1/02-use-case.md
+          - VECTRI Introduction: day1/05-vectri-intro.md
+          - VECTRI Model Theory & Code: day1/06-vectri-model-theory-and-code.md
+          - VECTRI Model Components: day1/vectri_model_components_larvae_to_hydrology.md
+          - VECTRI Equations: day1/vectri_single_location_explicit_equations_physical_plots.md
+      - Day 2 - Setup and Python Basics:
+          - Setup: day2/03-setup.md
+          - Basic Linux Commands: day2/04-basic-linux-commands.md
+          - Python Setup: day2/05-Python_Setup_for_Climate_and_Meteorology_Workshop.md
+          - Python Basics: day2/06-Python_Basics_for_Climate_and_Meteorology_Workshop.md
+          - Numpy: day2/07-Numpy_for_Climate_and_Meteorology_Workshop.md
+      - Day 3 - Advanced Python and Climate Data:
+          - Pandas: day3/04-Pandas_for_Climate_and_Meteorology_Workshop.md
+          - Matplotlib: day3/05-Matplotlib_for_Climate_and_Meteorology_Workshop.md
+          - Xarray: day3/06-Xarray_for_Climate_and_Meteorology_Workshop.md
+          - Geopandas: day3/07-Geopandas_for_Climate_and_Meteorology_Workshop.md
+          - Cartopy: day3/08-Cartopy_for_Climate_and_Meteorology_Workshop.md
+          - Climate Data Downloading (Data acquisition): day3/09-climate_data_access_and_extraction.md
+      - Day 4 - VECTRI Setup and Running:
+          - VECTRI Data Processing and Inspecting: day4/01-data-processing-and-inspecting.md
+          - VECTRI Command Line Tutorial: day4/03-vectri-command-line-tutorial.md
+          - VECTRI Configuring Parameters: day4/05-vectri-configuring-parameters.md
+          - VECTRI Hands-On Simulations: day4/04-vectri-hands-on-simulations.md
+          - VECTRI Output Analysis: day4/02-vectri-output-analysis.md
+      - Day 5 - Advanced Analysis:
+          - VECTRI Analyzing Outputs & Visualizations: day5/07-vectri-analyzing-outputs-visualizations.md
+          - VECTRI Parameter Sensitivity: day5/06-vectri-parameter-sensitivity.md
+  - Assessments:
+      - Overview: assessments.md
+      - VECTRI Introduction Quiz: quizzes/vectri-intro-quiz.md
+      - VECTRI Model Components Quiz: quizzes/vectri-model-components-quiz.md
+      - VECTRI Equations Quiz: quizzes/vectri-equations-quiz.md
+      - Basic Linux Commands Quiz: quizzes/linux-commands-quiz.md
+      - Python Basics Quiz: quizzes/python-basics-quiz.md
+      - NumPy Quiz: quizzes/numpy-quiz.md
+      - Pandas Quiz: quizzes/pandas-quiz.md
+      - Matplotlib Quiz: quizzes/matplotlib-quiz.md
+      - GeoPandas Quiz: quizzes/geopandas-quiz.md
+      - Cartopy Quiz: quizzes/cartopy-quiz.md
+      - Xarray Quiz: quizzes/xarray-interactive.md
+  - Collaboration: collaboration.md
+  - Resources:
+      - Overview: resources.md
+      - Data Sources Reference:
+          - CHIRPS Data Download: resources/data-sources/10-download_chirps.md
+          - ERA5 Temperature: resources/data-sources/24-download_era5_temp_daily.md
+          - ERA5-Land Temperature: resources/data-sources/23-download_era5_land_temp_daily.md
+          - WorldPop Population: resources/data-sources/25-download_worldpop_population.md
+          - WorldPop Projections: resources/data-sources/26-download_worldpop_projections.md
+          - HWSD Soil Texture: resources/data-sources/27-download_hwsd_soil_texture.md
+          - ARC2 Data Download: resources/data-sources/11-download_arc2.md
+          - TAMSAT Data Download: resources/data-sources/12-download_tamsat.md
+          - GFS Precipitation Forecast: resources/data-sources/13-download_gfs_precip_forecast.md
+          - GFS Temperature Forecast: resources/data-sources/14-download_gfs_temp_forecast.md
+          - ECMWF HRES Precipitation: resources/data-sources/15-download_ecmwf_hres_precip.md
+          - ECMWF HRES Temperature: resources/data-sources/15-download_ecmwf_hres_temp.md
+          - ECMWF S2S Precipitation: resources/data-sources/16-download_ecmwf_s2s_tp_daily.md
+          - ECMWF S2S Temperature: resources/data-sources/17-download_ecmwf_s2s_t2m_daily.md
+          - ECMWF S2S Ensemble Precipitation: resources/data-sources/18-download_ecmwf_s2s_tp_daily_ensemble.md
+          - ECMWF S2S Ensemble Temperature: resources/data-sources/19-download_ecmwf_s2s_t2m_daily_ensemble.md
+          - CHC-CMIP6 Precipitation: resources/data-sources/20-download_chc_cmip6_precip_daily.md
+          - CHC-CMIP6 Temperature: resources/data-sources/21-download_chc_cmip6_temp_daily.md
+          - CHIRTS Daily Temperature: resources/data-sources/22-download_chirts_daily.md
+          - C3S Seasonal ECMWF Precipitation: resources/data-sources/28-download_c3s_seasonal_precip_ensmean_daily.md
+          - C3S Seasonal ECMWF Temperature: resources/data-sources/29-download_c3s_seasonal_temp_ensmean_daily.md
+  - Notebooks & Scripts: lessons.md
