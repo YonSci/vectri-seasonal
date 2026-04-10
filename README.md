@@ -1,154 +1,135 @@
-# 🦟 Climate-Driven Malaria Modeling with VECTRI
+# Advanced Malaria Modelling with VECTRI
+
+**Seasonal malaria outlooks, automation, and deployment**
 
 [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/YonSci/vectri-mkdocs)
-[![Documentation](https://img.shields.io/badge/docs-mkdocs-blue.svg)](https://your-site.netlify.app)
+[![Documentation](https://img.shields.io/badge/docs-MkDocs-blue.svg)](https://vectri-emi-smhi.netlify.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Welcome to the **Climate-Driven Malaria Modeling with VECTRI** workshop website! This comprehensive 5-day training program (April 20-24, 2026) teaches participants how to use the VECTRI model to enhance malaria early warning systems and support evidence-based public health interventions in Ethiopia.
+Welcome to the workshop documentation site for **Advanced Malaria Modelling with VECTRI**—a one-week training (April 20–24, 2026) focused on building and operating an end-to-end **seasonal malaria outlook** pipeline: observational climate data, **C3S** multi-model seasonal forecasts, bias correction and probabilities, **VECTRI** modelling, and operational bulletin and dashboard-style outputs for Ethiopia.
 
-## 🎯 Overview  
-This training is designed to help participants understand how climate-driven malaria modeling using VECTRI can be used to enhance malaria early warning systems. Prepared in collaboration between the **Swedish Meteorological and Hydrological Institute (SMHI)** and **Addis Ababa University (AAU)**, this workshop supports participants from the **Ethiopian Meteorological Institute (EMI)**.
+## Overview
 
-**Training Period:** April 20-24, 2026
-**Mode:** In-person (mix of lectures, practical exercises, and discussions)  
-**Participants:** Up to 15 participants
+This training strengthens technical capacity at the **Ethiopian Meteorological Institute (EMI)** and partner institutions to run a fully automated workflow from observations and seasonal forecasts to VECTRI-driven outlook products. It is developed in collaboration between the **Swedish Meteorological and Hydrological Institute (SMHI)**, **International Livestock Research Institute (ILRI)**, and **Lersha**.
 
-### 🤝 Partners
+| | |
+|---|---|
+| **Dates** | April 20–24, 2026 |
+| **Format** | In-person (lectures, practical exercises, discussions) |
+| **Participants** | 10–15 |
+| **Focus regions / seasons** | Ethiopia target grid; **Belg (MAM)** and **Kiremt (JJAS)** seasonal exercises |
 
-- **EMI** - Ethiopian Meteorological Institute
-- **SMHI** - Swedish Meteorological and Hydrological Institute
-- **ILRI** - 
-### 💰 Funding
+### Partners
 
-This training is financed by the **Swedish International Development Cooperation Agency (Sida)** as part of the **Water and Climate Change Services for Africa, Ethiopia (WACCA-E), phase 2** project.
+- **EMI** — Ethiopian Meteorological Institute  
+- **SMHI** — Swedish Meteorological and Hydrological Institute  
+- **ILRI** — International Livestock Research Institute  
+- **Lersha** — Digital agriculture / advisory (Ethiopia)
 
-## 📚 Learning Outcomes
+### Funding
 
-By the end of this training, participants will be able to:
+Financed by the **Swedish International Development Cooperation Agency (Sida)** under **Water and Climate Change Services for Africa, Ethiopia (WACCA-E), phase 2**.
 
-1. Source, quality check, and preprocess ERA5/CHIRPS climate data into VECTRI-ready NetCDF format
-2. Compile and run VECTRI; interpret outputs (EIR, HBR, cases) and evaluate lags
-3. Understand the biological basis of malaria transmission and climate drivers
-4. Create environmental input files (population, land cover) for VECTRI modeling
-5. Conduct spatial and temporal analysis to identify transmission hotspots
-6. Prototype a simple early-warning workflow for Amhara's seasonality
-7. Communicate findings effectively for public health decision-making
+## Expected workshop outputs
 
-## 🛠️ Technologies Used
+By the end of the week, participants will have produced:
 
-- **MkDocs** - Static site generator
-- **Material for MkDocs** - Modern, responsive theme
-- **Python 3.8+** - Programming language for data processing
-- **VECTRI Model** - Climate-driven malaria transmission model
-- **ERA5/CHIRPS** - Climate reanalysis datasets
-- **Jupyter Notebooks** - Interactive computing
-- **Binder** - Interactive online environment
-- **Netlify** - Hosting and deployment
+1. A cleaned **observational Ethiopia climate pipeline** (CHIRPS rainfall; ERA5-Land or CHIRTS temperature).  
+2. A **CHIRPS-aligned target grid**, land mask, and historical period split.  
+3. A **February-initialized MAM / Belg** seasonal workflow and an **April-initialized JJAS / Kiremt** workflow.  
+4. Hindcast verification, **bias-correction** diagnostics, and **probability** products.  
+5. **VECTRI-ready** inputs and prototype **forecast-driven malaria outlook** products for **2026**.  
+6. An **automated processing** script, bulletin-oriented outputs, and a **draft dashboard** concept.
 
+## Daily themes (summary)
 
+| Day | Theme |
+|-----|--------|
+| **1** | Foundations and observational baseline — climate–malaria context, Ethiopia grid/mask, baseline VECTRI inputs |
+| **2** | Exercise 1: February init → MAM / Belg — C3S access, preprocessing, regridding, hindcast verification |
+| **3** | Calibration and Exercise 2: April init → JJAS — quantile mapping, probabilities, JJAS ensemble products |
+| **4** | VECTRI integration — forecast-driven inputs, seasonal runs, interpretation, validation |
+| **5** | Operationalization — automation, bulletins, dashboards, versioning, roadmap |
 
-## 📖 Documentation Structure
+## Technologies
+
+- **MkDocs** + **Material for MkDocs** — documentation site  
+- **Python 3.10+** — pandas, xarray, matplotlib, cartopy, rioxarray, cdsapi, netCDF  
+- **VECTRI** (ICTP) — climate-driven malaria transmission model  
+- **CHIRPS**, **ERA5-Land** / **CHIRTS**, **C3S** seasonal multi-model forecasts  
+- **Jupyter** / **VS Code** — hands-on exercises  
+- **Binder** — optional cloud notebooks (see site)  
+- **Netlify** — static hosting  
+
+## Repository layout
 
 ```
-vectri-mkdocs/
+vectri-seasonal/
 ├── docs/
-│   ├── index.md              # Home page
-│   ├── prerequisites.md      # Prerequisites and requirements
-│   ├── setup.md             # Setup instructions
-│   ├── schedule.md          # Daily schedule
-│   ├── lessons.md           # Hands-on labs
-│   ├── assessments.md       # Evaluation and quizzes
-│   ├── collaboration.md     # Collaboration hub
-│   ├── resources.md         # Additional resources
-│   ├── quizzes/             # Interactive quizzes
-│   │   ├── xarray-interactive.md
-│   │   └── README.md
+│   ├── index.md                 # Workshop home page
+│   ├── prerequisites.md
+│   ├── setup.md
+│   ├── schedule.md
+│   ├── lessons.md
+│   ├── assessments.md
+│   ├── collaboration.md
+│   ├── quizzes/
+│   ├── scripts/                 # Data download helpers
 │   ├── assets/
-│   │   ├── css/
-│   │   │   └── custom.css   # Custom styles
-│   │   └── img/             # Images and logos
-│   └── overrides/
-│       └── partials/
-│           └── footer.html  # Custom footer
-├── mkdocs.yml               # MkDocs configuration
-├── requirements.txt         # Python dependencies
-├── README.md               # This file
-└── LICENSE                 # MIT License
+│   └── overrides/partials/      # Theme overrides (e.g. footer)
+├── mkdocs.yml
+├── requirements.txt
+├── netlify.toml
+├── README.md
+└── LICENSE
 ```
 
-## 🎓 Training Modules
+## Local build
 
-### Day 1: Foundations and Setup
-- Malaria-climate link and Ethiopian context
-- VECTRI model overview
-- Linux basics and VECTRI installation
+```bash
+pip install -r requirements.txt
+mkdocs serve    # development server
+# mkdocs build  # static site in site/
+```
 
-### Day 2: Climate Data Preparation
-- ERA5/CHIRPS data access and processing
-- Building VECTRI climate input files
+## Interactive features (site)
 
-### Day 3: Environmental Factors
-- Population data processing
-- Creating VECTRI environmental data files
+- Chapter quizzes and lesson notebooks (where linked)  
+- **Binder** launch for Jupyter (see workshop home page)  
+- Collaboration pad for live Q&A during sessions  
 
-### Day 4: Running VECTRI
-- Model configuration and execution
-- Output analysis and validation
+## Development
 
-### Day 5: Early Warning Systems
-- Spatial and temporal analysis
-- Prototyping operational workflows
+- Match existing style and update docs when you change behaviour or structure.  
+- Run `mkdocs build` before publishing.  
 
-## 🎯 Interactive Features
+## Contact
 
-- **📊 Interactive Quizzes** - Test your knowledge with instant scoring
-- **🚀 Binder Integration** - Launch interactive Jupyter environments
-- **💬 Real-Time Collaboration** - Shared collaboration pad for Q&A
-- **🎨 Modern UI** - Beautiful, responsive design with dark mode
-- **📱 Mobile-Friendly** - Works seamlessly on all devices
+**Yonas Mersha** — [Y.Mersha@cgiar.org](mailto:Y.Mersha@cgiar.org)
 
+## License
 
+This project is licensed under the MIT License — see [LICENSE](LICENSE).
 
-### Development Guidelines
+## Acknowledgments
 
-- Follow the existing code style
-- Update documentation for any new features
-- Test your changes locally before submitting
-- Write clear commit messages
+- **Sida** — funding  
+- **SMHI**, **ILRI**, **Lersha**, **EMI** — partnership and delivery  
+- Workshop participants and contributors  
 
-## 📧 Contact
+## Additional resources
 
-**Yonas Mersha** - Training Coordinator  
-📧 Email: [Y.Mersha@cgiar.org](mailto:Y.Mersha@cgiar.org)
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- **Sida** - Swedish International Development Cooperation Agency for funding
-- **SMHI** - Swedish Meteorological and Hydrological Institute
-- **EMI** - Ethiopian Meteorological Institute
-
-- All workshop participants and contributors
-
-## 📚 Additional Resources
-
-- **VECTRI Model:** [VECTRI Documentation](https://vectri.org)
-- **ERA5 Data:** [Copernicus Climate Data Store](https://cds.climate.copernicus.eu/)
-- **CHIRPS Data:** [Climate Hazards Center](https://www.chc.ucsb.edu/data/chirps)
-- **MkDocs:** [MkDocs Documentation](https://www.mkdocs.org/)
-- **Material for MkDocs:** [Material Theme](https://squidfunk.github.io/mkdocs-material/)
-
-## 🌟 Star History
-
-If you find this project helpful, please consider giving it a star ⭐!
+- [VECTRI](https://vectri.org)  
+- [Copernicus CDS](https://cds.climate.copernicus.eu/) (C3S seasonal and other products)  
+- [CHIRPS](https://www.chc.ucsb.edu/data/chirps)  
+- [MkDocs](https://www.mkdocs.org/) · [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)  
 
 ---
 
 <div align="center">
-  <p>Built with ❤️ for climate-informed malaria control in Ethiopia</p>
-  <p>© 2025 VECTRI Workshop ILRI-EMI-SMHI. All rights reserved.</p>
-</div>
 
+Built for climate-informed seasonal malaria outlooks in Ethiopia  
+
+© 2026 VECTRI seasonal outlook workshop (SMHI · ILRI · Lersha · EMI)
+
+</div>
