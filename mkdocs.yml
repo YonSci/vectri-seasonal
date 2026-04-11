@@ -102,6 +102,8 @@ plugins:
       enable_parallel_processing: false
       type: timeago
       fallback_to_build_date: true
+      # Untracked / never-committed pages have no git log; strict:false logs that at INFO instead of WARNING
+      strict: false
 
 # Markdown extensions
 markdown_extensions:
@@ -214,6 +216,13 @@ nav:
       - Day 5 - Advanced Analysis:
           - VECTRI Analyzing Outputs & Visualizations: day5/07-vectri-analyzing-outputs-visualizations.md
           - VECTRI Parameter Sensitivity: day5/06-vectri-parameter-sensitivity.md
+      - Day 6 - Observational pipeline:
+          - Module 1 — Observational Climate Pipeline & VECTRI Baseline: day6/01-observational-climate-pipeline-vectri-baseline.md
+          - Download CHIRPS rainfall (Ethiopia): day6/02-download-chirps-rainfall-data.md
+          - "1. CHIRPS ingestion, QC": day6/03-chirps-ingestion-preprocessing-qc.md
+          - "2. Ethiopia grid & land mask": day6/04-ethiopia-target-grid-land-mask.md
+          - "3. Standardization & VECTRI prep": day6/05-observational-standardization-vectri-prep.md
+          - "4. Documentation & reproducibility": day6/06-documentation-versioning-reproducibility.md
   - Assessments:
       - Overview: assessments.md
       - VECTRI Introduction Quiz: quizzes/vectri-intro-quiz.md
