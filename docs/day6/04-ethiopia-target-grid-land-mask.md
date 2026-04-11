@@ -2,7 +2,7 @@
 
 **Objective:** Define a **single** spatial framework (domain, **CHIRPS-aligned** 0.25° grid, **land mask**) reused for observations, seasonal forecasts, and VECTRI so layers align without ad hoc resampling drift.
 
-**Companion notebook:** [ethiopia_grid_land_mask.ipynb](notebooks/ethiopia_grid_land_mask.ipynb)
+**Companion notebook:** [04_ethiopia_grid_land_mask.ipynb](notebooks/04_ethiopia_grid_land_mask.ipynb)
 
 ---
 

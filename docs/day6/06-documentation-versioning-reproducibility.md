@@ -2,7 +2,7 @@
 
 **Objective:** Make the observational pipeline **auditable**: short processing report, **version-controlled** configs and masks, clear **folder layout**, **logging** for automated runs, and optional **summary statistics** by region.
 
-**Companion notebook:** [documentation_reproducibility.ipynb](notebooks/documentation_reproducibility.ipynb)
+**Companion notebook:** [06_documentation_reproducibility.ipynb](notebooks/06_documentation_reproducibility.ipynb)
 
 ---
 

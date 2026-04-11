@@ -17,6 +17,27 @@ Build a clean observational baseline using gridded rainfall and temperature data
 
 ## Sessions
 
+### 1.0 Environment setup and project folder structure
+
+Full step-by-step guide: [Environment setup and folder structure](00-environment-setup-folder-structure.md).
+
+- Install **VS Code** and the Python / Jupyter extensions.
+- Create and activate the **Python virtual environment** (`.venv`).
+- Install all **core packages**: `numpy`, `pandas`, `matplotlib`, `cftime`, `cf_xarray`, `openpyxl`, `shapely`, `scipy`, `requests`, `cartopy`, `geopandas`, `rioxarray`, `rasterio`, `regionmask`, `salem`, `netCDF4`.
+- Create the **canonical folder structure** for data, processed outputs, ancillary files, QC reports, and logs.
+
+```
+data/
+  raw/chirps/               ← raw yearly CHIRPS NetCDF downloads
+  processed/chirps/         ← QC-passed, clipped, merged files
+  ancillary/grid_mask/      ← Ethiopia land mask and target-grid definition
+reports/
+  qc_chirps/                ← diagnostic plots and QC reports
+  logs/                     ← download and processing logs
+```
+
+---
+
 ### 1.1 Observational data access and downloading
 
 - Download **CHIRPS** rainfall for Ethiopia — step-by-step lesson: [Download CHIRPS rainfall for Ethiopia](02-download-chirps-rainfall-data.md).

@@ -1,0 +1,3 @@
+2026-04-11 17:51:09,787 INFO Pipeline documentation run started
+2026-04-11 17:51:32,315 INFO Wrote manifest reports\chirps_pipeline\manifest.json
+2026-04-11 18:27:30,516 INFO Domain mean MAM: 2.553 | JJAS: 3.647 mm/day

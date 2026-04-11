@@ -281,6 +281,9 @@ In particular, this training is prepared in collaboration between the **Swedish 
 
 Hands-on work uses an **Ethiopia target grid** and exercises aligned to the **Belg** (MAM) and **Kiremt** (JJAS) seasons.
 
+!!! tip "Finding Day 6 — Observational pipeline lessons"
+    The site uses **tabs** at the top. Open the **Lessons** tab, then expand **Day 6 - Observational pipeline** in the left sidebar to see all steps (overview, CHIRPS download, QC, grid/mask, standardization, documentation). You can also go straight to the [Day 6 overview](day6/index.md).
+
 ---
 
 ## Workshop Details

@@ -1,6 +1,34 @@
-# Lessons
+# Notebooks & scripts
 
-Detailed breakdown of all hands-on labs and resources throughout the workshop.
+Hands-on notebooks, download scripts, and pointers to sample data.  
+For **structured workshop Markdown lessons** (Day 1–6), use the **Lessons** tab in the site header and open each day in the sidebar — or jump straight to **[Day 6 overview](day6/index.md)** for the observational pipeline.
+
+---
+
+## Day 6 — Observational pipeline (workshop lessons)
+
+| Step | Page |
+|------|------|
+| Overview | [Day 6 overview](day6/index.md) |
+| Module 1 | [Observational climate pipeline & VECTRI baseline](day6/01-observational-climate-pipeline-vectri-baseline.md) |
+| Download | [CHIRPS rainfall (Ethiopia)](day6/02-download-chirps-rainfall-data.md) |
+| QC | [CHIRPS ingestion, preprocessing & QC](day6/03-chirps-ingestion-preprocessing-qc.md) |
+| Grid / mask | [Ethiopia target grid & land mask](day6/04-ethiopia-target-grid-land-mask.md) |
+| Standardize | [Standardization & VECTRI prep](day6/05-observational-standardization-vectri-prep.md) |
+| Docs | [Documentation & reproducibility](day6/06-documentation-versioning-reproducibility.md) |
+
+### Day 6 companion notebooks (in `docs/day6/notebooks/`)
+
+| Notebook | Description |
+|----------|-------------|
+| [download_chirps_ethiopia.ipynb](day6/notebooks/download_chirps_ethiopia.ipynb) | CHIRPS URL, download, clip, merge (Ethiopia) |
+| [chirps_ingestion_qc.ipynb](day6/notebooks/chirps_ingestion_qc.ipynb) | QC, diagnostics, QC report |
+| [ethiopia_grid_land_mask.ipynb](day6/notebooks/ethiopia_grid_land_mask.ipynb) | Target grid & land mask |
+| [observational_standardization_vectri.ipynb](day6/notebooks/observational_standardization_vectri.ipynb) | Regrid, mask, splits, export |
+| [documentation_reproducibility.ipynb](day6/notebooks/documentation_reproducibility.ipynb) | Logging, manifest, report stub |
+| [chirps_open_dataset.ipynb](day6/notebooks/chirps_open_dataset.ipynb) | Minimal `xr.open_dataset` pattern |
+
+Run these from the **repository root** in Jupyter or VS Code (see each Day 6 lesson for dependencies).
 
 ---
 
@@ -139,6 +167,7 @@ python docs/scripts/download_chirps.py \
 
 ## 📚 Related Documentation
 
+- [Day 6 overview](day6/index.md) — Observational pipeline (CHIRPS → QC → grid → VECTRI prep)
 - [Climate Data Access](day3/09-climate_data_access_and_extraction.md) - Overview of all datasets
 - [VECTRI Model Components](day1/vectri_model_components_larvae_to_hydrology.md) - Model documentation
 - [Setup Guide](setup.md) - Installation instructions

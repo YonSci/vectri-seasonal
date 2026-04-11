@@ -1,0 +1,11 @@
+{
+  "name": "ethiopia_analysis_domain_wgs84",
+  "north": 15.459430000000168,
+  "south": 2.92206,
+  "west": 32.454180000000065,
+  "east": 48.28942,
+  "buffer_deg": 0.5,
+  "resolution_deg": 0.25,
+  "crs": "EPSG:4326",
+  "boundary_source": "Natural Earth 110m admin 0"
+}

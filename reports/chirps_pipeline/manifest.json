@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-04-11T14:51:32.315308+00:00",
+  "git_commit": "a855f72dbf79d60ae86afff19e356773d84c804a",
+  "outputs": {
+    "qc_report": "reports/qc_chirps/qc_report.md",
+    "grid_mask": "data/ancillary/grid_mask/ethiopia_target_grid_mask.nc",
+    "processed_chirps_glob": "data/processed/chirps/chirps_ethiopia_masked_*.nc"
+  },
+  "notebooks": [
+    "docs/day6/notebooks/01_download_chirps_ethiopia.ipynb",
+    "docs/day6/notebooks/03_chirps_ingestion_qc.ipynb",
+    "docs/day6/notebooks/04_ethiopia_grid_land_mask.ipynb",
+    "docs/day6/notebooks/05_observational_standardization_vectri.ipynb"
+  ]
+}

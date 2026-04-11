@@ -118,7 +118,7 @@ python docs/scripts/download_chirps.py --start 2018 --end 2020 --outdir data/chi
 
 For a **step-by-step, cell-by-cell** explanation of the same logic (build URL → download → optional clip → merge), open the companion notebook:
 
-**[download_chirps_ethiopia.ipynb](notebooks/download_chirps_ethiopia.ipynb)**
+**[01_download_chirps_ethiopia.ipynb](notebooks/01_download_chirps_ethiopia.ipynb)**
 
 Use it in JupyterLab or VS Code to experiment with a single year before running the full CLI over many years.
 

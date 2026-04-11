@@ -4,7 +4,7 @@ This lesson follows **Session 1.2** in [Module 1](01-observational-climate-pipel
 
 **Objective:** Ingest raw CHIRPS data, run quality assurance, standardize metadata and structure, and produce diagnostics so the rainfall baseline is trustworthy for calibration and VECTRI.
 
-**Companion notebook:** [chirps_ingestion_qc.ipynb](notebooks/chirps_ingestion_qc.ipynb) (run order: **after** [CHIRPS download](02-download-chirps-rainfall-data.md)).
+**Companion notebook:** [03_chirps_ingestion_qc.ipynb](notebooks/03_chirps_ingestion_qc.ipynb) (run order: **after** [CHIRPS download](02-download-chirps-rainfall-data.md)).
 
 ---
 

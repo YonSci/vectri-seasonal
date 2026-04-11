@@ -2,7 +2,7 @@
 
 **Objective:** Take **QC’d CHIRPS** and the **shared target grid + mask**, produce a **VECTRI-friendly** daily dataset, **split** calibration / validation / operational periods, and archive a **versioned** “ready-to-use” observational product.
 
-**Companion notebook:** [observational_standardization_vectri.ipynb](notebooks/observational_standardization_vectri.ipynb)
+**Companion notebook:** [05_observational_standardization_vectri.ipynb](notebooks/05_observational_standardization_vectri.ipynb)
 
 ---
 
