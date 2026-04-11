@@ -95,7 +95,7 @@ With the environment active, install the full set of packages used across the wo
 
 ```bash
 pip install --upgrade pip
-pip install numpy pandas matplotlib cftime cf_xarray openpyxl shapely scipy requests cartopy geopandas rioxarray rasterio regionmask salem netCDF4 xarray
+pip install numpy pandas matplotlib cftime cf_xarray openpyxl shapely scipy requests cartopy geopandas rioxarray rasterio regionmask salem netCDF4 xarray cdsapi
 ```
 
 > **Xarray note:** If Xarray is not installed.
