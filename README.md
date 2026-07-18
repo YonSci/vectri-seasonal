@@ -6,6 +6,9 @@
 [![Documentation](https://img.shields.io/badge/docs-MkDocs-blue.svg)](https://vectri-emi-smhi.netlify.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+🌐 Website: https://vectri-emi-smhi.netlify.app/
+🌐 Seasonal Site: https://vectri-seasonal.netlify.app/
+
 Welcome to the workshop documentation site for **Advanced Malaria Modelling with VECTRI**—a one-week training (April 20–24, 2026) focused on building and operating an end-to-end **seasonal malaria outlook** pipeline: observational climate data, **C3S** multi-model seasonal forecasts, bias correction and probabilities, **VECTRI** modelling, and operational bulletin and dashboard-style outputs for Ethiopia.
 
 ## Overview
